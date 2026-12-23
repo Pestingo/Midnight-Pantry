@@ -4,7 +4,7 @@ An interactive recipe binder that brings the feel of a well-used cookbook to the
 
 **Designed by Pester Mbhetse**
 
-[Open the live demo](https://midnight-pantry.sleekwaterbuck512.chatgpt.site)
+[Open the live demo](midnight-pantry.vercel.app)
 
 ## What it does
 
