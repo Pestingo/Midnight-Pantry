@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#201b1a" />
+    <meta name="description" content="A personal interactive recipe archive" />
+    <title>The Midnight Pantry | Recipe Archive</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wordmark">
+        <span class="seal">MP</span>
+        <div>MIDNIGHT PANTRY<small>THE PRIVATE RECIPE ARCHIVE</small></div>
+      </div>
+      <div class="top-actions">
+        <button id="indexBtn">Recipe index</button
+        ><button id="newBtn" class="accent">+ New recipe</button>
+      </div>
+    </header>
+    <main>
+      <div class="headline">
+        <div>
+          <p class="kicker">AFTER HOURS · A DIGITAL COOKBOOK</p>
+          <h1>Make it <em>yours.</em></h1>
+          <p>A little black book for food worth remembering.</p>
+        </div>
+        <aside>
+          <span class="publicity">PRIVATE BY DESIGN</span>
+          <p>Designed by Pester Mbhetse</p>
+        </aside>
+      </div>
+      <section class="workspace">
+        <div class="toolbar">
+          <div class="pill" id="status">BINDER CLOSED</div>
+          <div class="tools">
+            <button id="fan" aria-pressed="false">Fan pages</button
+            ><button id="reset">Reset angle</button><button id="toggleView">Open binder</button>
+          </div>
+        </div>
+        <div class="stage" id="stage">
+          <div class="scene" id="scene">
+            <div class="binder" id="binder">
+              <div class="back-cover"></div>
+              <div class="page-stack"></div>
+              <div class="sheet left" id="leftPage"></div>
+              <div class="sheet right" id="rightPage"></div>
+              <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="flip" id="flip" aria-hidden="true"></div>
+              <div id="fanDeck" aria-hidden="true"></div>
+              <button class="front-cover" id="cover" aria-label="Open recipe binder">
+                <span class="cover-inner"
+                  ><span class="edition">VOL. I &nbsp; / &nbsp; THE HOME KITCHEN</span
+                  ><span class="wax">M<span>P</span></span
+                  ><span class="cover-title">Midnight<br />Pantry<span>.</span></span
+                  ><span class="cover-sub">RECIPES · NOTES · MEMORIES</span
+                  ><span class="cover-credit">Designed by Pester Mbhetse</span
+                  ><span class="cover-bottom">OPEN THE BINDER</span></span
+                >
+              </button>
+            </div>
+          </div>
+          <div class="stage-hint" id="hint">Drag or tap the cover to open</div>
+          <button id="rotatePad" class="rotate-pad" aria-label="Drag to rotate binder">
+            <span>⤾</span> Drag to rotate
+          </button>
+        </div>
+        <div class="bottom-bar">
+          <button id="prev" disabled>Previous</button><span id="pageNum">Closed</span
+          ><button id="next" disabled>Next page</button>
+        </div>
+      </section>
+      <section class="legend">
+        <p><span>01</span> Open the binder to explore</p>
+        <p><span>02</span> Turn, fan or rotate the pages</p>
+        <p><span>03</span> Add your own recipes and photos</p>
+      </section>
+      <footer>THE MIDNIGHT PANTRY · CONCEPT EXPERIENCE · DESIGNED BY PESTER MBHETSE</footer>
+    </main>
+    <dialog id="indexDialog">
+      <button class="x" aria-label="Close recipe index">×</button>
+      <p class="kicker">FIND A PAGE</p>
+      <h2>Recipe index</h2>
+      <label class="sr" for="search">Search recipes</label
+      ><input id="search" type="search" placeholder="Search recipes…" />
+      <div id="indexList"></div>
+    </dialog>
+    <dialog id="editor">
+      <button class="x" aria-label="Close editor">×</button>
+      <p class="kicker">THE RECIPE ARCHIVE</p>
+      <h2 id="editTitle">New recipe</h2>
+      <form id="recipeForm">
+        <label
+          >Recipe name<input id="name" required maxlength="80" placeholder="e.g. Sunday roast"
+        /></label>
+        <div class="form-grid">
+          <label
+            >Time (minutes)<input
+              id="time"
+              type="number"
+              min="1"
+              max="999"
+              required
+              value="30" /></label
+          ><label
+            >Servings<input id="servings" type="number" min="1" max="99" required value="2"
+          /></label>
+        </div>
+        <label
+          >Ingredients, one per line<textarea
+            id="ingredients"
+            rows="5"
+            required
+            placeholder="2 tbsp olive oil…"
+          ></textarea></label
+        ><label
+          >Method, one step per line<textarea
+            id="method"
+            rows="5"
+            required
+            placeholder="Preheat the oven…"
+          ></textarea></label
+        ><label
+          >Personal photograph (optional)<input
+            id="photo"
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+        /></label>
+        <div id="photoInfo" class="small"></div>
+        <button type="button" id="removePhoto">Remove photo</button
+        ><button type="submit" class="accent wide">Save recipe</button
+        ><button type="button" id="deleteRecipe" class="danger" hidden>Delete my recipe</button>
+      </form>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
